@@ -1,0 +1,38 @@
+package org.example.KavaBezHranic.service;
+
+import org.example.KavaBezHranic.entity.Category;
+import org.example.KavaBezHranic.entity.Product;
+import org.example.KavaBezHranic.repository.CategoryRepository;
+import org.example.KavaBezHranic.repository.ProductRepository;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class ProductService {
+    private final ProductRepository productRepository;
+    private final CategoryRepository categoryRepository;
+
+    public ProductService(ProductRepository productRepository, CategoryRepository categoryRepository){
+        this.productRepository =productRepository;
+        this.categoryRepository =categoryRepository;
+    }
+    public List<Product> ziskajVsetkyProdukty(){
+        return  productRepository.findAll();
+    }
+    public List<Product> ziskajProduktyPodlaKategorie(Long categoryId){
+        return productRepository.findByCategoryId(categoryId);
+    }
+    public List<Category> ziskajVsetkyKategorie() {
+        return categoryRepository.findAll();
+    }
+    public Product ulozProduct(Product product) {
+        return productRepository.save(product);
+    }
+
+    public Product ziskajProduktPodlaId(Long id) {
+        return productRepository.findById(id).orElseThrow();
+    }
+}
+
+
