@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Dokončenie objednávky | Káva Bez Hraníc</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-dark bg-dark mb-4">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="/">☕ Káva Bez Hraníc</a>
+        <a href="/kosik" class="btn btn-outline-light">← Späť do košíka</a>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-7">
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h4 class="mb-3">📦 Dodacie údaje</h4>
+                    <form th:action="@{/objednavka/odoslat}" method="post">
+                        <div class="mb-3">
+                            <label class="form-label">Meno a priezvisko</label>
+                            <input type="text" name="meno" class="form-control" required placeholder="Ján Novák">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">E-mail</label>
+                            <input type="email" name="email" class="form-control" required placeholder="jan.novak@email.sk">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Doručovacia adresa</label>
+                            <textarea name="adresa" class="form-control" rows="3" required placeholder="Kávová 15, 811 01 Bratislava"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-success btn-lg w-100">Záväzne objednať s povinnosťou platby</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-5">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h4 class="mb-3">🧾 Zhrnutie košíka</h4>
+                    <ul class="list-group list-group-flush mb-3">
+                        <li class="list-group-item d-flex justify-content-between" th:each="item : ${polozky}">
+                            <span><strong th:text="${item.mnozstvo} + 'x'">1x</strong> <span th:text="${item.product.nazov}">Káva</span></span>
+                            <span th:text="${item.medzisucet} + ' €'">12.90 €</span>
+                        </li>
+                    </ul>
+                    <div class="d-flex justify-content-between fs-5 fw-bold pt-2 border-top">
+                        <span>Celkom:</span>
+                        <span class="text-success" th:text="${celkovaSuma} + ' €'">12.90 €</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
