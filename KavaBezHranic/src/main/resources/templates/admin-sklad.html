@@ -17,8 +17,12 @@
     </style>
 </head>
 <body>
-
-<a href="/" class="spat">← Späť do e-shopu</a>
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <a href="/" class="spat" style="margin-bottom: 0;">← Späť do e-shopu</a>
+    <form th:action="@{/logout}" method="post">
+        <button type="submit" style="background: #c62828;">Odhlásiť sa</button>
+    </form>
+</div>
 <h1>☕ Administrácia skladu</h1>
 
 <table>
