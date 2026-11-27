@@ -42,8 +42,8 @@ public class Order {
     public String getAdresa() {return adresa;}
     public void setAdresa(String adresa){this.adresa = adresa;}
 
-    public BigDecimal getCelkoaSuma() {return celkovaSuma;}
-    public void setCelkoaSuma(BigDecimal celkovaSuma) {this.celkovaSuma = celkovaSuma;}
+    public BigDecimal getCelkovaSuma() {return celkovaSuma;}
+    public void setCelkovaSuma(BigDecimal celkovaSuma) {this.celkovaSuma = celkovaSuma;}
 
     public LocalDateTime getDatumVytvorenia() {return datumVytvorenia;}
     public void setDatumVytvorenia(LocalDateTime datumVytvorenia) {this.datumVytvorenia = datumVytvorenia;}

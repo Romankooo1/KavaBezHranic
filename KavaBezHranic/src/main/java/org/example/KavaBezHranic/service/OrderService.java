@@ -33,7 +33,7 @@ public class OrderService {
         order.setMenoZakaznika(meno);
         order.setEmail(email);
         order.setAdresa(adresa);
-        order.setCelkoaSuma(cartService.vypocitajCelkovuSumu(session));
+        order.setCelkovaSuma(cartService.vypocitajCelkovuSumu(session));
 
         for (CartItem cartItem : kosik) {
             Product product = productRepository.findById(cartItem.getProduct().getId()).orElseThrow();
