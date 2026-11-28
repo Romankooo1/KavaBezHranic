@@ -9,6 +9,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import java.math.BigDecimal;
+
 @Controller
 @RequestMapping("/admin")
 public class AdminController {
@@ -25,12 +27,23 @@ public class AdminController {
     public String zobrazSkladObjednavky(Model model){
         model.addAttribute("produkty", productService.ziskajVsetkyProdukty());
         model.addAttribute("objednavky", orderRepository.findAll());
+        model.addAttribute("kategorie", productService.ziskajVsetkyKategorie());
         return  "admin-sklad";
     }
     @PostMapping("/sklad/doplnit")
     public String doplnZasoby(@RequestParam("productId") Long productId,
                               @RequestParam("pocetKusov") int pocetKusov){
         productService.doplnSklad(productId, pocetKusov);
+        return "redirect:/admin/sklad";
+    }
+
+    @PostMapping("/produkt/pridat")
+    public String pridajProdukt(@RequestParam("nazov")String nazov,
+                                @RequestParam("popis")String popis,
+                                @RequestParam("cena")BigDecimal cena,
+                                @RequestParam("pocetNaSklade") int pocetNaSklade,
+                                @RequestParam("categoryId")Long categoryId){
+        productService.pridajNovyProdukt(nazov,popis,cena,pocetNaSklade,categoryId);
         return "redirect:/admin/sklad";
     }
 }

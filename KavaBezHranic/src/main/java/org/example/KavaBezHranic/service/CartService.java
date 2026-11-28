@@ -47,4 +47,17 @@ public int ziskajPocetKusov(HttpSession session) {
             .mapToInt(CartItem::getMnozstvo)
             .sum();
     }
+    public void zmenMnozstvo(Long productId, int noveMnozstvo,HttpSession session){
+        if(noveMnozstvo <= 0){
+            odstranZKosika(productId,session);
+            return;
+        }
+        List<CartItem>kosik =ziskajKosik(session);
+        for(CartItem item : kosik){
+            if(item.getProduct().getId().equals(productId)){
+                item.setMnozstvo(noveMnozstvo);
+                return;
+            }
+        }
+    }
 }

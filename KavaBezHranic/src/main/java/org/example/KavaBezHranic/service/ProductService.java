@@ -6,6 +6,7 @@ import org.example.KavaBezHranic.repository.CategoryRepository;
 import org.example.KavaBezHranic.repository.ProductRepository;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Service
@@ -46,6 +47,20 @@ public class ProductService {
                 .orElseThrow(() -> new IllegalArgumentException("Produkt neexistuje"));
         product.setPocetNaSklade(product.getPocetNaSklade() + pocetKusov);
         productRepository.save(product);
+    }
+
+    public void pridajNovyProdukt(String nazov, String popis, BigDecimal cena, int pocetNaSklade,Long categoryId){
+      Category category = categoryRepository.findById(categoryId)
+              .orElseThrow(()-> new IllegalArgumentException("Kategória neexistuje"));
+
+      Product novyProduct = new Product();
+      novyProduct.setNazov(nazov);
+      novyProduct.setPopis(popis);
+      novyProduct.setCena(cena);
+      novyProduct.setPocetNaSklade(pocetNaSklade);
+      novyProduct.setCategory(category);
+
+      productRepository.save(novyProduct);
     }
 }
 
