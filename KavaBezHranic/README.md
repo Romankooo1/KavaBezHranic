@@ -1,21 +1,18 @@
-# ☕ Káva Bez Hraníc – E-shop s výberovou kávou
+# ☕ Káva Bez Hraníc – Full-stack Java E-shop
 
-Full-stack webová aplikácia e-shopu postavená v **Java Spring Boot** s prepojením na relačnú databázu **MySQL**.
+Kompletná webová aplikácia e-shopu s výberovou kávou postavená v **Java Spring Boot**, prepojená s **MySQL** a zabezpečená cez **Spring Security**.
 
-## 🚀 Funkcionalita
-- **Katalóg produktov:** Prehľadné zobrazenie zrnkovej kávy, kávovarov a príslušenstva s informáciou o cene a dostupnosti na sklade.
-- **Filtrovanie podľa kategórií:** Dynamické filtrovanie ponuky priamo z databázy.
-- **Nákupný košík (`HttpSession`):** Pridávanie produktov do košíka, automatické sčítavanie rovnakých položiek, výpočet medzisúčtu a celkovej sumy k úhrade, odstraňovanie položiek.
-- **Automatické naskladnenie (`CommandLineRunner`):** Počiatočné naplnenie kategórií a produktov pri prvom spustení prázdnej databázy.
+## 🚀 Hlavné funkcie
+- **Zákaznícka časť:** Katalóg produktov, filtrovanie kategórií, nákupný košík v `HttpSession` a spracovanie objednávok (`@Transactional`) s automatickým odpočtom zo skladu.
+- **Admin sekcia (`/admin/sklad`):** Chránená rolou `ADMIN` (predvolené `admin` / `kava123`), umožňuje správu skladu, pridávanie produktov, prehľad objednávok a počiatočné naskladnenie cez `CommandLineRunner`.
 
-## 🛠️ Použité technológie
-- **Backend:** Java 17, Spring Boot 3, Spring Web, Spring Data JPA (Hibernate)
+## 🛠️ Technológie
+- **Backend:** Java 17, Spring Boot, Spring Data JPA (Hibernate), Spring Security
 - **Databáza:** MySQL
-- **Frontend:** Thymeleaf, HTML5, Bootstrap 5
-- **Nástroje:** Maven, IntelliJ IDEA, Git / GitHub
+- **Frontend:** Thymeleaf, Bootstrap 5, HTML5, CSS3
+- **Nástroje:** Maven, Git / GitHub
 
-## ⚙️ Spustenie projektu lokálne
-1. Vytvor prázdnu databázu `kavabezhranic` v MySQL (alebo nechaj aplikáciu, nech si ju vytvorí automaticky).
-2. V súbore `src/main/resources/application.properties` nastav svoje prihlasovacie údaje (`spring.datasource.username` a `spring.datasource.password`).
-3. Spusti triedu `KavaBezHranicApplication`.
-4. Otvor prehliadač na adrese `http://localhost:8080/`.
+## ⚙️ Rýchle spustenie
+1. Vytvor databázu `kavabezhranic` v MySQL a uprav prihlasovacie údaje v `src/main/resources/application.properties`.
+2. Spusti aplikáciu cez triedu `KavaBezHranicApplication`.
+3. E-shop otvor na `http://localhost:8080/` a administráciu na `http://localhost:8080/admin/sklad`.
